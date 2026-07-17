@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiers clients — bientôt disponibles | mozzeno</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="La consultation des dossiers clients depuis les notifications de l'assistant vocal mozzeno n'est pas encore disponible.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23222b54'/><circle cx='36' cy='42' r='7' fill='%236bd9a8'/><circle cx='64' cy='42' r='7' fill='%236bd9a8'/></svg>">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}</style>
+<style>
+  :root {
+    --navy:#222b54; --green:#6bd9a8; --green-dark:#0a7a55; --green-pale:#e3f7ef;
+    --ink:#3d4a63; --muted:#8a99b0; --line:#eef2f7; --bg:#f4f7fa; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --navy:#eaf0ff; --ink:#c3cee0; --muted:#8493ab; --line:#233049;
+            --bg:#0d1526; --card:#141d33; --green-pale:#123227; }
+  }
+  :root[data-theme="dark"] {
+    --navy:#eaf0ff; --ink:#c3cee0; --muted:#8493ab; --line:#233049;
+    --bg:#0d1526; --card:#141d33; --green-pale:#123227;
+  }
+  :root[data-theme="light"] {
+    --navy:#222b54; --ink:#3d4a63; --muted:#8a99b0; --line:#eef2f7;
+    --bg:#f4f7fa; --card:#ffffff; --green-pale:#e3f7ef;
+  }
+  body {
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center; padding:24px 16px;
+    box-sizing:border-box;
+  }
+  .card {
+    background:var(--card); border-radius:16px; max-width:560px; width:100%;
+    box-shadow:0 1px 3px rgba(16,32,64,.08), 0 12px 32px rgba(16,32,64,.06);
+    overflow:hidden;
+  }
+  .head { padding:26px 32px; border-bottom:1px solid var(--line); }
+  .logo-svg { display:block; width:144px; height:32px; color:var(--navy); }
+  .body { padding:34px 32px 30px; text-align:center; }
+  .disc {
+    width:74px; height:74px; border-radius:50%; background:var(--green-pale);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 22px;
+  }
+  .disc svg { width:34px; height:34px; stroke:var(--green-dark); }
+  h1 { font-size:25px; font-weight:800; color:var(--navy); letter-spacing:-.4px; margin:0 0 12px; line-height:1.25; }
+  p  { font-size:15.5px; line-height:1.65; margin:0 auto 14px; max-width:44ch; }
+  .chip {
+    display:inline-flex; align-items:center; gap:7px; background:var(--green-pale);
+    color:var(--green-dark); border-radius:16px; padding:7px 14px;
+    font-size:13px; font-weight:600; margin-bottom:20px;
+  }
+  .chip svg { width:14px; height:14px; stroke:var(--green-dark); }
+  .note {
+    margin-top:26px; padding:16px 18px; border:1px solid var(--line);
+    border-radius:11px; text-align:left; display:flex; gap:12px; align-items:flex-start;
+  }
+  .note svg { width:19px; height:19px; stroke:var(--muted); flex:none; margin-top:1px; }
+  .note p { font-size:13.5px; color:var(--muted); margin:0; max-width:none; }
+  .foot { padding:16px 32px 24px; border-top:1px solid var(--line); text-align:center; }
+  .foot p { font-size:12px; color:var(--muted); margin:0; }
+  a.back { color:var(--green-dark); font-weight:600; text-decoration:none; }
+  a.back:hover { text-decoration:underline; }
+  .disc svg, .chip svg, .note svg { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+
+<div class="card">
+  <div class="head"><svg class="logo-svg" role="img" aria-label="mozzeno" data-name="Component 10 – 74" xmlns="http://www.w3.org/2000/svg" width="144" height="32" viewBox="0 0 144 32">
+  <g data-name="Group 1677" transform="translate(-383.551 -618.609)">
+    <g data-name="Group 1335" transform="translate(383.551 629.477)">
+      <g data-name="Group 1328" transform="translate(0 0)">
+        <path data-name="Path 1634" d="M385.619,643.569a25.132,25.132,0,0,1,9.529-2.327c1.994,0,3.841.3,5.059,1.477a18.01,18.01,0,0,1,6.906-1.477c3.619,0,6.352,1.551,5.724,6.611l-1.551,12.741H406.3l1.477-12.187c.3-2.4-.812-3.213-2.511-3.213a8.82,8.82,0,0,0-3.73.886,14.891,14.891,0,0,1-.074,1.773l-1.551,12.741H395l1.477-12.187c.332-2.622-1-3.213-2.7-3.213a7.611,7.611,0,0,0-3.472.813l-1.773,14.588h-4.986Z" transform="translate(-383.551 -641.242)" fill="currentColor"/>
+      </g>
+      <g data-name="Group 1329" transform="translate(31.69 0.074)">
+        <path data-name="Path 1635" d="M457.462,651.311c.887-7.276,4.321-9.9,9.787-9.9,5.65,0,8.2,2.548,7.313,9.86-.887,7.239-4.285,9.9-9.972,9.9C459.2,661.172,456.539,658.587,457.462,651.311Zm4.949,0c-.591,4.691.738,5.909,2.843,5.909,2.142,0,3.73-1.218,4.321-5.909.591-4.986-.7-5.909-2.844-5.909S463,646.325,462.411,651.311Z" transform="translate(-457.281 -641.414)" fill="currentColor"/>
+      </g>
+      <g  data-name="Group 1330" transform="translate(49.967 0.406)">
+        <path data-name="Path 1636" d="M515.13,661.133H499.951l-.148-2.807,10.341-12.594h-7.978v-3.546h13.739l.184,2.918-10.414,12.52h9.861Z" transform="translate(-499.803 -642.187)" fill="currentColor"/>
+      </g>
+      <g data-name="Group 1331" transform="translate(66.991 0.406)">
+        <path data-name="Path 1637" d="M554.738,661.133H539.559l-.148-2.807,10.341-12.594h-7.977v-3.546h13.739l.184,2.918-10.414,12.52h9.861Z" transform="translate(-539.411 -642.187)" fill="currentColor"/>
+      </g>
+      <g  data-name="Group 1332" transform="translate(84.929 0.074)">
+        <path data-name="Path 1638" d="M586.068,651.9l-.073.48c-.406,3.324,1.588,4.764,4.579,4.764a18.783,18.783,0,0,0,5.355-.776l-.074,3.841a23.89,23.89,0,0,1-6.426,1c-5.244,0-9.122-2.585-8.125-10.452.591-4.875,3.619-9.343,9.824-9.343,5.5,0,7.164,3.139,6.685,7.2a16.881,16.881,0,0,1-.776,3.287Zm4.727-6.832a4.214,4.214,0,0,0-4.21,3.841H593.6C593.861,646.7,593.049,645.07,590.8,645.07Z" transform="translate(-581.147 -641.414)" fill="currentColor"/>
+      </g>
+      <g data-name="Group 1333" transform="translate(103.145 0)">
+        <path data-name="Path 1639" d="M625.632,643.421a27.212,27.212,0,0,1,9.713-2.179c3.693,0,7.017,1.071,6.352,6.611l-1.551,12.741H635.2l1.477-12.3c.332-2.511-.923-3.213-2.622-3.213a8.523,8.523,0,0,0-3.767.812l-1.773,14.7h-4.986Z" transform="translate(-623.527 -641.242)" fill="currentColor"/>
+      </g>
+      <g data-name="Group 1334" transform="translate(123.719 0.074)">
+        <path data-name="Path 1640" d="M671.576,651.311c.887-7.276,4.321-9.9,9.787-9.9,5.651,0,8.2,2.548,7.313,9.86-.887,7.239-4.284,9.9-9.972,9.9C673.312,661.172,670.653,658.587,671.576,651.311Zm4.949,0c-.591,4.691.738,5.909,2.844,5.909,2.142,0,3.73-1.218,4.321-5.909.591-4.986-.7-5.909-2.844-5.909S677.116,646.325,676.525,651.311Z" transform="translate(-671.396 -641.414)" fill="currentColor"/>
+      </g>
+    </g>
+    <g data-name="Group 1336" transform="translate(392.265 620.608)">
+      <path data-name="Path 1641" d="M406.636,620.626a2.81,2.81,0,1,0,2.81,2.81A2.813,2.813,0,0,0,406.636,620.626Z" transform="translate(-403.826 -620.618)" fill="#6bd9a8"/>
+      <path data-name="Path 1642" d="M433.123,620.608a2.81,2.81,0,1,0,2.81,2.81A2.813,2.813,0,0,0,433.123,620.608Z" transform="translate(-418.928 -620.608)" fill="#6bd9a8"/>
+    </g>
+  </g>
+  <rect data-name="Rectangle 1129" width="144" height="32" fill="none"/>
+</svg>
+</div>
+
+  <div class="body">
+    <div class="disc">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>
+        <circle cx="12" cy="13" r="2.6"/>
+        <path d="M12 10.4v-.9M12 16.5v-.9M14.8 13h.9M8.3 13h.9"/>
+      </svg>
+    </div>
+
+    <div class="chip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      En cours de développement
+    </div>
+
+    <h1>Les dossiers clients arrivent bientôt</h1>
+    <p>La consultation des dossiers depuis cette notification n'est pas encore disponible. Elle fait partie des prochaines briques de l'assistant vocal mozzeno.</p>
+    <p><strong style="color:var(--navy);">En attendant</strong>, toutes les informations utiles au rappel se trouvent dans l'e-mail que vous venez de recevoir : nom, téléphone, sujet et question complète de l'appelant.</p>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <p>Le bouton <strong>Rappeler le client</strong> reste pleinement fonctionnel : il compose directement le numéro de l'appelant depuis votre téléphone.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>Assistant vocal mozzeno &middot; <a class="back" href="https://www.mozzeno.com/fr/" target="_blank" rel="noopener">mozzeno.com</a></p>
+  </div>
+</div>
+
+</body>
+</html>
