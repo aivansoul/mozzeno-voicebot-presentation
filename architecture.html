@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Mozzeno — 04 · Architecture</title>
+<meta name="description" content="L'architecture de nos agents IA : qui parle, qui réfléchit, qui se souvient. Schéma interactif.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314213D'/><text y='72' x='50' text-anchor='middle' font-size='58' fill='%23FFD23F' font-family='monospace' font-weight='bold'>M</text></svg>">
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>BANANA NAVY ®</b> — AGENCE IA · BELGIQUE</span>
+  <span>DOSSIER : MOZZENO / LENDING DIGITAL</span>
+  <span class="rev">REV 1.0 — 07.2026</span>
+</div>
+
+<nav class="nav" aria-label="Sommaire du dossier">
+  <a href="index.html"><span class="n">00</span>Pitch</a>
+  <a href="mozzeno.html"><span class="n">01</span>Mozzeno</a>
+  <a href="projets.html"><span class="n">02</span>Projets</a>
+  <a href="outils.html"><span class="n">03</span>Outils</a>
+  <a href="architecture.html" aria-current="page"><span class="n">04</span>Architecture</a>
+  <a href="securite.html"><span class="n">05</span>Sécurité</a>
+  <a href="chiffres.html"><span class="n">06</span>Chiffres</a>
+  <a href="roadmap.html"><span class="n">07</span>Roadmap</a>
+</nav>
+
+<header class="section-head">
+  <p class="kicker">Section 04 · le plan de la machine</p>
+  <h1>Qui parle, qui réfléchit, <span class="mark">qui se souvient</span></h1>
+  <p class="lede">Le principe tient en une phrase : <strong>la plateforme vocale parle, l'orchestrateur réfléchit et agit, la base se souvient.</strong> Chaque brique est remplaçable sans toucher aux autres. C'est ce qui tourne aujourd'hui sur notre voicebot bancaire, éprouvé en conditions réelles.</p>
+  <div class="giant-n" aria-hidden="true">04</div>
+</header>
+
+<section>
+  <div class="crumbs">LE TRAJET D'UN APPEL · DE LA SONNERIE À LA RÉPONSE</div>
+  <div class="arch-panel" style="border-bottom:2px solid var(--rule)">
+    <p class="flow">APPEL ENTRANT → SIP TRUNK → AGENT VOCAL (STT · LLM · TTS) → TOOL CALL WEBHOOK → ORCHESTRATEUR n8n → RAG / ACTION / LOG → RÉPONSE VOCALE&nbsp;&nbsp;// CIBLE BOUT-EN-BOUT &lt; 1 SECONDE</p>
+    <p style="margin-top:14px">Pendant que l'appelant parle, l'agent vocal gère le tour de parole et les interruptions (barge-in). Dès qu'une information ou une action est nécessaire, il appelle un outil : c'est là que la logique métier prend la main, hors de portée de l'appelant. <strong>Cliquez chaque brique ci-dessous.</strong></p>
+  </div>
+
+  <div class="arch" role="tablist" aria-label="Briques de l'architecture">
+    <button data-panel="voice" aria-selected="true">La voix<small>Plateforme d'agents vocaux</small></button>
+    <button data-panel="brain" aria-selected="false">La logique<small>Orchestrateur n8n</small></button>
+    <button data-panel="memory" aria-selected="false">La mémoire<small>Base vectorielle pgvector</small></button>
+    <button data-panel="llm" aria-selected="false">Le langage<small>LLM &amp; embeddings</small></button>
+    <button data-panel="pipe" aria-selected="false">Le tuyau<small>Téléphonie SIP</small></button>
+    <button data-panel="qa" aria-selected="false">Le contrôle<small>Evals &amp; observabilité</small></button>
+  </div>
+
+  <div class="arch-panel">
+    <div data-brick="voice">
+      <h3>La voix · plateforme d'agents conversationnels</h3>
+      <p>Héberge l'agent vocal : voix FR-BE naturelle (studio), synthèse et reconnaissance temps réel, gestion du tour de parole, dictionnaire phonétique pour les noms propres et le jargon (« Mozzeno », montants, IBAN). L'agent ne contient <em>aucune</em> logique métier : il expose des intentions et appelle des outils.</p>
+      <p>Pourquoi c'est important : si demain une meilleure plateforme vocale sort, on la remplace sans réécrire le métier.</p>
+    </div>
+    <div data-brick="brain" hidden>
+      <h3>La logique · orchestrateur de workflows</h3>
+      <p>Toute l'intelligence métier vit dans des workflows versionnés : recherche documentaire (RAG), vérifications, prise de message, création de callback, notifications aux équipes, boucle d'apprentissage sur les questions sans réponse. Notre déploiement bancaire actuel tourne avec 14 workflows, chacun testable isolément.</p>
+      <p>Deux modes : <strong>LIVE</strong> (déclenché pendant l'appel, budget latence strict) et <strong>CRON</strong> (nuit/heures creuses : ré-ingestion de la base de connaissances, digests, contrôle qualité).</p>
+    </div>
+    <div data-brick="memory" hidden>
+      <h3>La mémoire · base de connaissances vectorielle</h3>
+      <p>PostgreSQL + pgvector : les contenus (produits, procédures, FAQ) sont découpés, nettoyés et vectorisés. L'agent ne « sait » rien par cœur : il cite la base, qui est la seule source de vérité. Mise à jour de la KB = mise à jour des réponses, sans réentraîner quoi que ce soit.</p>
+      <p>S'y ajoutent : journal complet des appels, gaps d'apprentissage (questions restées sans réponse), métriques. Le tout requêtable en SQL standard.</p>
+    </div>
+    <div data-brick="llm" hidden>
+      <h3>Le langage · modèles interchangeables</h3>
+      <p>Embeddings pour la recherche sémantique, LLM rapide pour la conversation temps réel, LLM plus costaud pour les tâches différées (nettoyage de contenus, reformulation, évaluation qualité). Le choix du modèle est un paramètre, pas une dépendance : on suit les benchmarks latence/qualité et on change quand c'est justifié.</p>
+    </div>
+    <div data-brick="pipe" hidden>
+      <h3>Le tuyau · téléphonie</h3>
+      <p>Raccordement SIP trunk au numéro existant (ou numéro dédié pour démarrer sans toucher à votre téléphonie). Transfert vers un humain à tout moment : sur demande explicite de l'appelant, sur détection de frustration, ou sur sujet hors périmètre. Le bot est une porte d'entrée, jamais une impasse.</p>
+    </div>
+    <div data-brick="qa" hidden>
+      <h3>Le contrôle · la partie qu'on ne voit pas dans les démos des autres</h3>
+      <p>Chaque appel est transcrit, journalisé et évalué automatiquement (LLM-as-Judge sur des critères définis ensemble : exactitude, ton, complétude, conformité). Les questions sans réponse alimentent une file d'enrichissement de la KB. On sait dire, chiffres à l'appui, <em>ce que le bot a bien ou mal répondu la semaine dernière</em>.</p>
+      <p>Avant mise en production : batterie de tests scriptés (notre déploiement bancaire a été recetté sur 230 questions et 10 profils d'appelants types).</p>
+    </div>
+  </div>
+</section>
+
+<section class="grid cols-3">
+  <div class="cell reveal">
+    <p class="cell-label">Intégration core lending</p>
+    <h3>Vos API restent chez vous</h3>
+    <p>Consultation d'un dossier, prochaine échéance, attestation : l'orchestrateur appelle vos API en lecture, avec authentification de l'appelant au préalable et journalisation de chaque accès. Aucune donnée client ne part dans le prompt d'un LLM sans nécessité et sans trace.</p>
+  </div>
+  <div class="cell reveal">
+    <p class="cell-label">Réversibilité</p>
+    <h3>Pas de boîte noire, pas d'otage</h3>
+    <p>Workflows exportables, base PostgreSQL standard, prompts documentés. Si la collaboration s'arrête, vous gardez tout. On préfère être choisis que subis.</p>
+  </div>
+  <div class="cell reveal">
+    <p class="cell-label">Déploiement</p>
+    <h3>Cloud EU ou souverain</h3>
+    <p>Par défaut : hébergement UE avec résidence des données européenne. Si le besoin l'exige (c'est le cadre de notre sélection STRIKE IT), variante auto-hébergée : la même architecture tourne sur votre infrastructure.</p>
+  </div>
+</section>
+
+<footer class="colophon">
+  <span>© 2026 BANANA NAVY — DOSSIER PRÉPARÉ POUR MOZZENO</span>
+  <span>ARCHITECTURE ÉPROUVÉE EN PRODUCTION DE TEST BANCAIRE DEPUIS 05.2026</span>
+</footer>
+
+<nav class="console" aria-label="Pagination">
+  <a class="prev" href="outils.html"><span class="dir">←</span> 03 Outils</a>
+  <span class="where">04 / 08</span>
+  <a class="next" href="securite.html">05 Sécurité <span class="dir">→</span></a>
+</nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

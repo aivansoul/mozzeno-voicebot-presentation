@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Mozzeno — 05 · Sécurité &amp; dangers</title>
+<meta name="description" content="Deepfakes vocaux, prompt injection, AI Act, DORA, RGPD : les vrais risques d'un agent IA chez un prêteur, et les vraies parades.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314213D'/><text y='72' x='50' text-anchor='middle' font-size='58' fill='%23FFD23F' font-family='monospace' font-weight='bold'>M</text></svg>">
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>BANANA NAVY ®</b> — AGENCE IA · BELGIQUE</span>
+  <span>DOSSIER : MOZZENO / LENDING DIGITAL</span>
+  <span class="rev">REV 1.0 — 07.2026</span>
+</div>
+
+<nav class="nav" aria-label="Sommaire du dossier">
+  <a href="index.html"><span class="n">00</span>Pitch</a>
+  <a href="mozzeno.html"><span class="n">01</span>Mozzeno</a>
+  <a href="projets.html"><span class="n">02</span>Projets</a>
+  <a href="outils.html"><span class="n">03</span>Outils</a>
+  <a href="architecture.html"><span class="n">04</span>Architecture</a>
+  <a href="securite.html" aria-current="page"><span class="n">05</span>Sécurité</a>
+  <a href="chiffres.html"><span class="n">06</span>Chiffres</a>
+  <a href="roadmap.html"><span class="n">07</span>Roadmap</a>
+</nav>
+
+<div class="hazard-stripe" aria-hidden="true"></div>
+
+<header class="section-head">
+  <p class="kicker">Section 05 · les risques, sans écran de fumée</p>
+  <h1>Ce qui peut <span class="mark">mal tourner</span>, et ce qu'on fait pour</h1>
+  <p class="lede">Un agent IA chez un prêteur régulé, ça se protège comme une salle des coffres, pas comme un site vitrine. Voici les menaces documentées, les chiffres qui vont avec, le cadre réglementaire à jour (y compris le report voté en juin 2026 que beaucoup de cabinets n'ont pas encore intégré), et nos parades, une par une.</p>
+  <div class="giant-n" aria-hidden="true">05</div>
+</header>
+
+<section class="grid cols-4">
+  <div class="cell stat danger reveal">
+    <span class="num"><span class="count" data-to="442" data-prefix="+" data-suffix="&nbsp;%">0</span></span>
+    <span class="what">de vishing (hameçonnage vocal) entre H1 et H2 2024, porté par l'IA générative.</span>
+    <span class="src"><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-releases-2025-global-threat-report/" target="_blank" rel="noopener">CrowdStrike Global Threat Report 2025</a></span>
+  </div>
+  <div class="cell stat danger reveal">
+    <span class="num"><span class="count" data-to="6.5" data-prefix="~" data-suffix="&nbsp;%">0</span></span>
+    <span class="what">des tentatives de fraude impliquent désormais un deepfake (0,1&nbsp;% en 2022).</span>
+    <span class="src"><a href="https://deepstrike.io/blog/deepfake-statistics-2025" target="_blank" rel="noopener">DeepStrike, 2025</a></span>
+  </div>
+  <div class="cell stat danger reveal">
+    <span class="num"><span class="count" data-to="3" data-prefix="~" data-suffix="&nbsp;s">0</span></span>
+    <span class="what">d'audio suffisent pour cloner une voix. L'authentification vocale seule est morte.</span>
+    <span class="src"><a href="https://go.crowdstrike.com/rs/281-OBQ-266/images/CrowdStrikeGlobalThreatReport2025.pdf" target="_blank" rel="noopener">CrowdStrike, 02.2025</a></span>
+  </div>
+  <div class="cell stat danger reveal">
+    <span class="num"><span class="count" data-to="12.5" data-suffix="&nbsp;Md$">0</span></span>
+    <span class="what">de fraude estimée via les contact centers en 2024. Les humains aussi se font manipuler.</span>
+    <span class="src"><a href="https://www.pindrop.com/research/report/voice-intelligence-security-report/" target="_blank" rel="noopener">Pindrop Voice Intelligence Report 2025</a></span>
+  </div>
+</section>
+
+<section>
+  <div class="crumbs">LES MENACES · ET LA PARADE POUR CHACUNE</div>
+
+  <details open>
+    <summary><span class="idx">R1</span>Deepfake vocal &amp; usurpation d'identité</summary>
+    <div class="details-body">
+      <p>Gartner (09.2025) : 62&nbsp;% des organisations ont subi une attaque deepfake sur 12 mois. Le FBI chiffre ~893 M$ de pertes liées à la fraude IA en 2025 ; Deloitte projette 40 Md$ de fraude GenAI aux US d'ici 2027. La cible n'est pas le bot : c'est tout canal qui authentifie mal.</p>
+      <div class="mitigation">Jamais d'authentification par la voix seule, par principe. Identification par données connues + step-up sur canal séparé (app, OTP) pour toute action sensible. Détection de voix synthétique en option (les détecteurs de référence annoncent ~99&nbsp;% sur modèles connus). Un agent IA bien conçu applique ces règles à 100&nbsp;% des appels, sans fatigue et sans exception de sympathie : il réduit la surface d'ingénierie sociale par rapport à un humain seul.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">R2</span>Prompt injection &amp; exfiltration de données</summary>
+    <div class="details-body">
+      <p>Risque n°1 de l'OWASP LLM Top 10 2025 pour la troisième année. Spécificité vocale : l'injection peut être indirecte, par exemple une consigne malveillante glissée dans un champ « notes » du CRM que l'agent lit avant l'appel. Le risque associé : fuite d'informations sensibles (LLM02).</p>
+      <div class="mitigation">Séparation stricte instructions/données, moindre privilège (le LLM n'a jamais d'accès direct aux systèmes : il demande, n8n vérifie et exécute), allow-list d'actions, filtrage des entrées et sorties, aucun secret dans le prompt système, et red teaming périodique du bot (injection, jailbreak, scénarios de fraude) avec rapport.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">R3</span>Hallucination &amp; réponse hors cadre</summary>
+    <div class="details-body">
+      <p>Le pire scénario pour un prêteur : un bot qui improvise un taux, un conseil financier, ou une promesse de refinancement. Deloitte (07.2025) le confirme côté clients : 57&nbsp;% veulent d'abord de la précision, et seuls 27&nbsp;% font confiance à l'IA pour du conseil financier.</p>
+      <div class="mitigation">Réponses uniquement depuis la base de connaissances validée par votre compliance (RAG avec citation de source), refus explicite hors périmètre, aucune communication de décision de crédit (frontière SCHUFA/art. 22 RGPD codée en dur), et évaluation automatique de chaque appel (LLM-as-Judge : exactitude, ton, conformité) avec revue des cas limites.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">R4</span>Fuite de données personnelles</summary>
+    <div class="details-body">
+      <p>Un voicebot de prêteur entend des revenus, des soldes, des situations familiales. Chaque mot transite par des systèmes tiers si on ne borde pas la chaîne.</p>
+      <div class="mitigation">Minimisation par conception : l'agent n'accède qu'aux champs nécessaires, redaction des données sensibles avant journalisation, rétention courte des audios bruts, contrats « zero retention / no training » avec les fournisseurs de modèles, chaîne de traitement européenne (résidence EU), DPIA réalisée avant la mise en production. Un enregistrement vocal n'est d'ailleurs pas une donnée biométrique tant qu'on n'identifie personne par sa voix, et justement : on ne le fait pas.</div>
+    </div>
+  </details>
+</section>
+
+<section>
+  <div class="crumbs">LE CADRE RÉGLEMENTAIRE · ÉTAT AU 17.07.2026, TEXTES OFFICIELS LIÉS</div>
+  <div class="grid cols-2">
+    <div class="cell reveal">
+      <p class="cell-label">EU AI Act · Règlement 2024/1689</p>
+      <h3>La date qui vous concerne : le 2 août 2026</h3>
+      <p>Un voicebot de service client est un système à <strong>risque limité</strong> : l'obligation clé est l'article 50 (transparence), applicable le <strong>2 août 2026</strong>. Concrètement : l'appelant doit savoir dès la première interaction qu'il parle à une IA. Chez nous, l'agent l'annonce d'office. Obligation réglée by design, deux semaines après notre premier rendez-vous.</p>
+      <p>Détail que beaucoup ratent : le <strong>Digital Omnibus voté le 29 juin 2026</strong> a reporté les obligations « haut risque » (dont le credit scoring, Annexe III 5b) au <strong>2 décembre 2027</strong>. Nos agents ne scorent pas et ne communiquent aucun refus : ils restent en risque limité, et la frontière est architecturale. Sanctions en jeu sur la transparence : jusqu'à 15 M€ ou 3&nbsp;% du CA mondial (art. 99).</p>
+      <p class="foot-sources"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act" target="_blank" rel="noopener">Timeline officielle (Commission)</a> · <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/" target="_blank" rel="noopener">Conseil UE, 29.06.2026</a> · <a href="https://artificialintelligenceact.eu/article/50/" target="_blank" rel="noopener">Article 50</a></p>
+    </div>
+    <div class="cell reveal">
+      <p class="cell-label">DORA · Règlement 2022/2554</p>
+      <h3>Votre prestataire IA est un risque TIC. On arrive équipés.</h3>
+      <p>Applicable depuis janvier 2025 : tout prestataire de voicebot est un tiers TIC à intégrer dans votre gestion des risques. Ce que ça exige, on le livre d'office : clauses contractuelles article 30 pré-rédigées (SLA, localisation des données, droits d'audit pour vous <em>et</em> la FSMA, plan de sortie), fiche prête pour votre registre d'information article 28, sous-traitance en chaîne documentée (qui fournit le LLM, le TTS, l'hébergement), support à vos tests de résilience.</p>
+      <p>34&nbsp;% des entités financières n'avaient pas fini l'inventaire de leurs contrats TIC à l'entrée en application (EIOPA, 2025). Un fournisseur qui arrive avec le dossier DORA déjà rempli, ça change la conversation avec votre compliance.</p>
+      <p class="foot-sources"><a href="https://www.digital-operational-resilience-act.com/Article_28.html" target="_blank" rel="noopener">DORA art. 28</a> · <a href="https://www.digital-operational-resilience-act.com/Article_30.html" target="_blank" rel="noopener">art. 30</a></p>
+    </div>
+    <div class="cell reveal">
+      <p class="cell-label">RGPD</p>
+      <h3>DPIA d'abord, production ensuite</h3>
+      <p>Voicebot + données financières + technologie innovante = analyse d'impact (DPIA) obligatoire avant mise en production. Base légale : l'intérêt légitime peut couvrir un agent conversationnel (avis EDPB 28/2024, qui cite explicitement ce cas), avec test documenté. L'arrêt SCHUFA (CJUE, C-634/21) verrouille le reste : un score de crédit est une décision automatisée, donc circuit humain obligatoire. Notre bot n'en communique jamais.</p>
+      <p class="foot-sources"><a href="https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf" target="_blank" rel="noopener">EDPB Opinion 28/2024</a> · <a href="https://www.julia-project.eu/database/case-law/216" target="_blank" rel="noopener">CJUE C-634/21</a></p>
+    </div>
+    <div class="cell reveal">
+      <p class="cell-label">Superviseurs</p>
+      <h3>EBA : pas de contradiction, pas d'excuse</h3>
+      <p>L'EBA a mappé l'AI Act contre la réglementation bancaire (factsheet novembre 2025) : cadres complémentaires, aucune contradiction significative, pas de nouvelles guidelines nécessaires. La FSMA n'a pas publié de doctrine IA dédiée : c'est le cadre européen qui structure les attentes. Traduction : rien ne bloque, tout est cadré, et l'excuse « le régulateur n'est pas prêt » ne tient plus.</p>
+      <p class="foot-sources"><a href="https://www.eba.europa.eu/sites/default/files/2025-11/d8b999ce-a1d9-4964-9606-971bbc2aaf89/AI%20Act%20implications%20for%20the%20EU%20banking%20sector.pdf" target="_blank" rel="noopener">EBA factsheet, 11.2025</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="grid cols-1 invert">
+  <div class="cell reveal">
+    <p class="cell-label">Notre thèse sécurité, en une phrase</p>
+    <h3>Le risque n'est pas « mettre de l'IA au téléphone ». C'est le faire sans gouvernance.</h3>
+    <p>La menace deepfake vise tous vos canaux dès aujourd'hui, bot ou pas bot. Un agent gouverné (authentification stricte systématique, journal d'audit complet, périmètre borné, évaluation continue) est une <em>mitigation</em> : il applique la procédure à chaque appel, se fait auditer ligne par ligne, et ne se laisse pas attendrir par une belle histoire au téléphone. Référence de sérieux : la même équipe et la même architecture ont été retenues dans la sélection STRIKE IT 2026 de la Défense belge.</p>
+  </div>
+</section>
+
+<footer class="colophon">
+  <span>© 2026 BANANA NAVY — DOSSIER PRÉPARÉ POUR MOZZENO</span>
+  <span>TEXTES : EUR-LEX 2024/1689, 2022/2554 · SOURCES MENACES : CROWDSTRIKE, PINDROP, GARTNER, OWASP · <a href="chiffres.html">SECTION 06</a></span>
+</footer>
+
+<nav class="console" aria-label="Pagination">
+  <a class="prev" href="architecture.html"><span class="dir">←</span> 04 Architecture</a>
+  <span class="where">05 / 08</span>
+  <a class="next" href="chiffres.html">06 Chiffres <span class="dir">→</span></a>
+</nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

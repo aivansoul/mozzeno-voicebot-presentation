@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Mozzeno — 02 · Les projets possibles</title>
+<meta name="description" content="7 chantiers IA pour un prêteur digital, avec les preuves : qui le fait déjà en Belgique, en Europe et dans le monde, et avec quels résultats.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314213D'/><text y='72' x='50' text-anchor='middle' font-size='58' fill='%23FFD23F' font-family='monospace' font-weight='bold'>M</text></svg>">
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>BANANA NAVY ®</b> — AGENCE IA · BELGIQUE</span>
+  <span>DOSSIER : MOZZENO / LENDING DIGITAL</span>
+  <span class="rev">REV 1.0 — 07.2026</span>
+</div>
+
+<nav class="nav" aria-label="Sommaire du dossier">
+  <a href="index.html"><span class="n">00</span>Pitch</a>
+  <a href="mozzeno.html"><span class="n">01</span>Mozzeno</a>
+  <a href="projets.html" aria-current="page"><span class="n">02</span>Projets</a>
+  <a href="outils.html"><span class="n">03</span>Outils</a>
+  <a href="architecture.html"><span class="n">04</span>Architecture</a>
+  <a href="securite.html"><span class="n">05</span>Sécurité</a>
+  <a href="chiffres.html"><span class="n">06</span>Chiffres</a>
+  <a href="roadmap.html"><span class="n">07</span>Roadmap</a>
+</nav>
+
+<header class="section-head">
+  <p class="kicker">Section 02 · le catalogue, preuves à l'appui</p>
+  <h1>Rien ici n'est <span class="mark">expérimental</span></h1>
+  <p class="lede">Sept chantiers, du plus rapide à déployer au plus structurant. Pour chacun : le problème qu'il résout chez un prêteur digital, et surtout <strong>qui le fait déjà tourner</strong>, avec les résultats publiés. Si KBC, Klarna et Upstart l'ont chiffré, ce n'est plus un pari technologique. C'est un choix de calendrier.</p>
+  <div class="giant-n" aria-hidden="true">02</div>
+</header>
+
+<section class="grid cols-3 invert">
+  <div class="cell stat reveal">
+    <span class="num"><span class="count" data-to="7" data-prefix="" data-suffix="/10">0</span></span>
+    <span class="what">questions résolues sans humain par Kate, l'assistant IA de KBC. En Belgique, chez une banque classique.</span>
+    <span class="src"><a href="https://newsroom.kbc.com/kate-five-years-and-five-milestones" target="_blank" rel="noopener" style="color:inherit">KBC Newsroom, 11.2025</a></span>
+  </div>
+  <div class="cell stat reveal">
+    <span class="num"><span class="count" data-to="97" data-suffix="&nbsp;%">0</span></span>
+    <span class="what">du support client de la néobanque bunq traité par son assistant IA, résolution moyenne en 47 secondes.</span>
+    <span class="src"><a href="https://press.bunq.com/258930-bunq-launches-smarter-more-powerful-upgrade-to-genai-financial-assistant/" target="_blank" rel="noopener" style="color:inherit">bunq Newsroom, 12.2025</a></span>
+  </div>
+  <div class="cell stat reveal">
+    <span class="num"><span class="count" data-to="60" data-prefix="~" data-suffix="&nbsp;M$">0</span></span>
+    <span class="what">d'économies annuelles publiées par Klarna grâce à son assistant IA (l'équivalent de 853 agents).</span>
+    <span class="src"><a href="https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/805987/" target="_blank" rel="noopener" style="color:inherit">CX Dive, Q3 2025</a></span>
+  </div>
+</section>
+
+<section>
+  <div class="crumbs">7 CHANTIERS · CLIQUEZ POUR OUVRIR · BADGES = OÙ ÇA TOURNE DÉJÀ</div>
+
+  <details open>
+    <summary><span class="idx">P1</span>Voicebot service client, authentifié et connecté</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> support humain 9h à 17h sur numéro payant, deux recrutements service client en cours, bilinguisme C1 difficile à trouver. Et un chatbot existant (mozzenoHelp) qui répond aux questions génériques mais pas à « quel est le solde de MON prêt ? ».</p>
+      <p><strong>Ce qu'on construit :</strong> un agent vocal FR/NL disponible 24/7 sur votre numéro : authentification de l'appelant, puis vraies réponses sur son dossier (échéances, décomptes, attestations, domiciliation, suivi de demande) via vos API en lecture, et transfert humain contextualisé aux heures ouvrées. Le point de départ : nos briques bancaires Crelan déjà recettées en FR-BE.</p>
+      <p class="who">
+        <span class="case"><span class="badge be">Belgique</span> <b>KBC « Kate »</b> : 5,8 M d'utilisateurs, 7 questions sur 10 résolues en autonomie, charge équivalente à 356 ETP. <span class="fx"><a href="https://newsroom.kbc.com/kate-five-years-and-five-milestones" target="_blank" rel="noopener">KBC, 24.11.2025</a></span></span>
+        <span class="case"><span class="badge eu">Europe</span> <b>Lunar</b> (Danemark) : premier voice assistant GenAI natif d'une banque européenne, objectif publié de 75&nbsp;% des appels. <span class="fx"><a href="https://www.lunar.app/en/personal/lunar-launches-genai-native-voice-assistant-for-customer-service-a-first-in-european-banking" target="_blank" rel="noopener">Lunar, 10.2024</a></span></span>
+        <span class="case"><span class="badge world">Monde</span> <b>Bank of America « Erica »</b> : plus de 3 milliards d'interactions cumulées, 58 M par mois. <span class="fx"><a href="https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/08/a-decade-of-ai-innovation--bofa-s-virtual-assistant-erica-surpas.html" target="_blank" rel="noopener">BofA Newsroom, 08.2025</a></span></span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">P2</span>Assistant écrit : chat &amp; email, même cerveau</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> les mêmes questions arrivent par chat, par email et au téléphone, et chaque canal les traite séparément. Vos 168 articles de FAQ prouvent que la connaissance existe ; elle n'est juste pas encore branchée partout.</p>
+      <p><strong>Ce qu'on construit :</strong> le même agent (même base de connaissances, mêmes accès authentifiés, mêmes garde-fous) exposé en chat sur le site et en traitement automatique des emails entrants : catégorisation, brouillon de réponse, réponse autonome sur les cas cadrés. Un seul cerveau à maintenir, trois canaux servis.</p>
+      <p class="who">
+        <span class="case"><span class="badge eu">Europe</span> <b>Klarna</b> : l'IA gère ~2/3 des chats depuis 2024, réponse en moins de 2 min contre 11, ~60 M$/an d'économies. Et leur leçon de 2025 (réembauche d'humains pour les cas complexes) est intégrée à notre design : l'hybride gagne. <span class="fx"><a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener">Klarna, 02.2024</a> · <a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" target="_blank" rel="noopener">CX Dive, 05.2025</a></span></span>
+        <span class="case"><span class="badge eu">Europe</span> <b>ING</b> : 77 à 80&nbsp;% des chats résolus automatiquement (Espagne, Pays-Bas), ~85 000 requêtes/semaine. <span class="fx"><a href="https://www.mckinsey.com/industries/financial-services/how-we-help-clients/banking-on-innovation-how-ing-uses-generative-ai-to-put-people-first" target="_blank" rel="noopener">McKinsey × ING</a></span></span>
+        <span class="case"><span class="badge eu">Europe</span> <b>NatWest « Cora »</b> : +150&nbsp;% de satisfaction client sur le pilote GenAI. <span class="fx"><a href="https://www.natwestgroup.com/news-and-insights/news-room/press-releases/data-and-technology/2024/jun/natwest-launches-cora-plus-the-latest-generative-ai-upgrade-to-t.html" target="_blank" rel="noopener">NatWest, 2024-2025</a></span></span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">P3</span>Pré-qualification &amp; rattrapage des simulations abandonnées</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> des visiteurs simulent un prêt le dimanche soir, hésitent, ferment l'onglet. Personne ne les rappelle, ou trop tard. Chaque abandon est un coût d'acquisition déjà payé qui s'évapore.</p>
+      <p><strong>Ce qu'on construit :</strong> un agent conversationnel qui qualifie la demande, pré-remplit le dossier, répond aux objections (TAEG, durée, assurance) et, côté sortant, rappelle en quelques minutes les leads entrants et les simulations abandonnées, dans le respect strict des règles de démarchage. La décision de crédit reste à 100&nbsp;% chez vous.</p>
+      <p class="who">
+        <span class="case"><span class="badge eu">Europe</span> <b>Yelloan</b> (Société Générale) : souscription de crédit conso guidée par chatbot, le concept est validé sur le marché francophone. <span class="fx">via presse fintech FR</span></span>
+        <span class="case"><span class="badge be">Belgique</span> <b>KBC Kate</b> côté commercial : 656 000 leads générés au T3 2025, dont 89 000 convertis en ventes. Un assistant n'est pas qu'un centre de coût. <span class="fx"><a href="https://newsroom.kbc.com/kate-five-years-and-five-milestones" target="_blank" rel="noopener">KBC, 11.2025</a></span></span>
+        <span class="case"><span class="badge world">Monde</span> <b>MYbank</b> (Ant Group) : le modèle « 3-1-0 », demande en 3 minutes, décision en 1 seconde, 0 humain, 53 M de PME servies. L'extrême du spectre, pour situer où va le marché. <span class="fx"><a href="https://www.businesswire.com/news/home/20240430942970/en/Leveraging-AI-MYbank-Enables-Financing-Services-for-53-Million-SMEs" target="_blank" rel="noopener">Business Wire, 04.2024</a></span></span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">P4</span>Onboarding : la chasse aux pièces manquantes</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> votre promesse « signature en 48&nbsp;h » pour le prêt pro tient tant que le dossier est complet. Un justificatif manquant, et le dossier dort pendant que le client attend qu'on le relance.</p>
+      <p><strong>Ce qu'on construit :</strong> extraction automatique des documents reçus (lecture, contrôle de cohérence, détection de pièces manquantes) et relance proactive multicanal (email, SMS, appel sortant de l'agent) jusqu'à complétude. L'humain valide, la machine poursuit.</p>
+      <p class="who">
+        <span class="case"><span class="badge eu">Europe</span> Cas bancaire documenté (Claire by The Algorithm, 04.2025) : onboarding KYC multi-jours ramené à 18 minutes de traitement moyen, 4,7&nbsp;% d'escalade humaine. <span class="fx"><a href="https://www.letsaskclaire.com/case-studies/financial-kyc-onboarding" target="_blank" rel="noopener">case study</a></span></span>
+        <span class="case"><span class="badge world">Monde</span> Secteur : vérifications de 18+ minutes ramenées sous 30 secondes, coûts de conformité réduits de 48 à 70&nbsp;% ; seules 4&nbsp;% des sociétés ont automatisé la majorité des contrôles. La marge est devant. <span class="fx"><a href="https://fintech.global/2026/06/08/how-kyc-automation-is-transforming-fintech-compliance/" target="_blank" rel="noopener">FinTech Global, 06.2026</a></span></span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">P5</span>Recouvrement doux, précoce, mesurable</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> 6,69&nbsp;% de taux de défaut publié, sur un encours qui grossit de ~109 M€/an. Les impayés précoces (J+3 à J+30) sont les plus récupérables, mais chaque relance humaine coûte cher et arrive souvent tard.</p>
+      <p><strong>Ce qu'on construit :</strong> agent vocal et SMS de relance précoce, ton empathique de votre marque (« money + zen »), plan d'apurement en self-service, scripts validés par votre compliance (Livre VII), journalisation intégrale de chaque échange. L'humain reprend la main dès que le dossier sort du cadre.</p>
+      <p class="who">
+        <span class="case"><span class="badge eu">Europe</span> <b>receeve</b> (racheté par InDebted) : +15&nbsp;% de valeur recouvrée dès les premiers jours, 68&nbsp;% d'appels sortants en moins. <span class="fx"><a href="https://www.indebted.co/en-us/solution/receeve/" target="_blank" rel="noopener">InDebted/receeve</a></span></span>
+        <span class="case"><span class="badge world">Monde</span> Secteur : le scoring prédictif de recouvrement améliore les montants récupérés d'environ 25&nbsp;% en moyenne. <span class="fx">Kaplan Group, 2025</span></span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">P6</span>Support investisseurs : le deuxième public oublié</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> 16 717 comptes investisseurs, 77 articles de FAQ dédiés, des sujets récurrents et pointus (fiscalité des Notes, garantie PROTECT, branche 23, réinvestissement), et des postes « Investment Coach » ouverts. Un public exigeant, servi par la même petite équipe.</p>
+      <p><strong>Ce qu'on construit :</strong> le même agent, spécialisé sur la base de connaissances investisseurs : réponses sourcées sur la mécanique des Notes et de PROTECT, état du portefeuille en lecture authentifiée, alertes de réinvestissement. Sans jamais donner de conseil en investissement : information factuelle uniquement, frontière codée en dur.</p>
+      <p class="who">
+        <span class="case"><span class="badge be">Belgique</span> <b>Belfius</b> : « Hey Belfius » (2026) vise 20&nbsp;% des interactions à distance dès la première phase ; le chatbot traite déjà ~59 000 questions/mois. <span class="fx"><a href="https://www.lavenir.net/actu/2026/04/01/intelligence-artificielle-developpement-a-linternational-belfius-devoile-sa-strategie-a-lhorizon-2030-et-veut-une-europe-solide-GZX7Y3JJYJHLRBLJNPQRQIPO64/" target="_blank" rel="noopener">L'Avenir, 04.2026</a></span></span>
+        <span class="case"><span class="badge world">Monde</span> <b>Nubank</b> : 55&nbsp;% des demandes de premier niveau résolues par l'IA, 2 M+ de chats/mois, temps de réponse réduit de 70&nbsp;%. <span class="fx"><a href="https://openai.com/index/nubank/" target="_blank" rel="noopener">OpenAI × Nubank</a></span></span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="idx">P7</span>Copilote interne &amp; back-office augmenté</summary>
+    <div class="details-body">
+      <p><strong>Le problème :</strong> votre offre d'emploi « Business Process Automation Engineer » (PowerShell, API, CRM) dit tout : l'envie d'automatiser est là, l'outillage est encore pré-IA. Emails à trier, documents à extraire, dossiers à synthétiser : du temps d'expert consommé par du travail de greffe.</p>
+      <p><strong>Ce qu'on construit :</strong> agents internes branchés sur vos outils : catégorisation et routage des emails entrants, extraction structurée des pièces, synthèse d'un dossier crédit en une page pour l'analyste, brouillons de réponses aux courriers réglementaires. L'équipe garde la décision, perd la corvée.</p>
+      <p class="who">
+        <span class="case"><span class="badge world">Monde</span> <b>Nubank</b> : copilote adopté par plus de 45&nbsp;% des agents ; 60&nbsp;% des ~8,5 M de contacts mensuels passent d'abord par un LLM. <span class="fx"><a href="https://international.nubank.com.br/company/nubank-details-ai-transformation-strategy-built-on-data-foundation-models-and-democratized-financial-advice/" target="_blank" rel="noopener">Nubank, 2025</a></span></span>
+        <span class="case"><span class="badge eu">Europe</span> <b>Revolut</b> : plus de 550 M€ de fraudes bloquées par ses systèmes IA ; monitoring jugé « statistiquement meilleur que la revue humaine ». Le back-office IA n'est pas un gadget. <span class="fx"><a href="https://www.pymnts.com/fraud-prevention/2026/revoluts-ai-outperforms-human-reviewers-at-detecting-financial-crime/" target="_blank" rel="noopener">PYMNTS, 2026</a></span></span>
+      </p>
+    </div>
+  </details>
+</section>
+
+<section class="grid cols-2">
+  <div class="cell reveal">
+    <p class="cell-label">Ce qu'on ne propose PAS</p>
+    <h3>Le scoring reste votre territoire</h3>
+    <p>L'AI Act classe l'évaluation de solvabilité en « haut risque » (Annexe III, 5b) et l'arrêt SCHUFA de la CJUE encadre strictement la décision automatisée. Bonne nouvelle : votre moteur de scoring existe déjà et nos agents n'y touchent pas. Ils ne scorent pas, ne décident pas, ne communiquent aucun refus. Frontière architecturale, pas promesse commerciale. <a href="securite.html">Détail en section 05 →</a></p>
+  </div>
+  <div class="cell reveal">
+    <p class="cell-label">L'effet multiplicateur</p>
+    <h3>Fintensy peut revendre tout ça</h3>
+    <p>Votre spin-off vend déjà votre plateforme en marque blanche (Record Credit, InvestBW). Chaque brique conversationnelle validée chez Mozzeno est un module de plus au catalogue Fintensy. Vous ne testez pas un fournisseur : vous développez un actif.</p>
+  </div>
+</section>
+
+<footer class="colophon">
+  <span>© 2026 BANANA NAVY — DOSSIER PRÉPARÉ POUR MOZZENO</span>
+  <span>TOUS LES CHIFFRES CI-DESSUS SONT PUBLIÉS PAR LES SOCIÉTÉS CITÉES OU LA PRESSE RÉFÉRENCÉE · <a href="chiffres.html">PLUS DE CHIFFRES EN SECTION 06</a></span>
+</footer>
+
+<nav class="console" aria-label="Pagination">
+  <a class="prev" href="mozzeno.html"><span class="dir">←</span> 01 Mozzeno</a>
+  <span class="where">02 / 08</span>
+  <a class="next" href="outils.html">03 Outils <span class="dir">→</span></a>
+</nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Mozzeno — 03 · Les outils</title>
+<meta name="description" content="Notre stack d'agents vocaux, les alternatives du marché 2026 et pourquoi on les a écartées. Comparatif honnête.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314213D'/><text y='72' x='50' text-anchor='middle' font-size='58' fill='%23FFD23F' font-family='monospace' font-weight='bold'>M</text></svg>">
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>BANANA NAVY ®</b> — AGENCE IA · BELGIQUE</span>
+  <span>DOSSIER : MOZZENO / LENDING DIGITAL</span>
+  <span class="rev">REV 1.0 — 07.2026</span>
+</div>
+
+<nav class="nav" aria-label="Sommaire du dossier">
+  <a href="index.html"><span class="n">00</span>Pitch</a>
+  <a href="mozzeno.html"><span class="n">01</span>Mozzeno</a>
+  <a href="projets.html"><span class="n">02</span>Projets</a>
+  <a href="outils.html" aria-current="page"><span class="n">03</span>Outils</a>
+  <a href="architecture.html"><span class="n">04</span>Architecture</a>
+  <a href="securite.html"><span class="n">05</span>Sécurité</a>
+  <a href="chiffres.html"><span class="n">06</span>Chiffres</a>
+  <a href="roadmap.html"><span class="n">07</span>Roadmap</a>
+</nav>
+
+<header class="section-head">
+  <p class="kicker">Section 03 · la boîte à outils, sans langue de bois</p>
+  <h1>On connaît les <span class="mark">alternatives</span>. Voici pourquoi on ne les a pas prises.</h1>
+  <p class="lede">Le marché 2026 des agents vocaux est fragmenté : aucune plateforme ne domine. Il se divise en trois familles, et le bon choix dépend du volume, de l'équipe et des contraintes de conformité. Voici la carte complète, notre position dessus, et les limites de notre propre stack. Oui, les deux.</p>
+  <div class="giant-n" aria-hidden="true">03</div>
+</header>
+
+<section class="grid cols-3">
+  <div class="cell reveal">
+    <p class="cell-label">Famille 1 · frameworks à opérer soi-même</p>
+    <h3>LiveKit Agents, Pipecat</h3>
+    <p>Open source, contrôle total du pipeline, self-host possible (souveraineté maximale). Le prix caché : une équipe d'ingénierie voix dédiée, de l'infra et de l'astreinte. Pertinent au-delà de 10 à 50&nbsp;000 minutes/mois, seuil documenté du marché. En dessous, c'est acheter une fraiseuse industrielle pour percer trois trous.</p>
+  </div>
+  <div class="cell reveal">
+    <p class="cell-label">Famille 2 · enterprise CX</p>
+    <h3>PolyAI, Parloa, boost.ai</h3>
+    <p>Les références « grands comptes » : PolyAI (86 M$ levés en 12.2025, UniCredit en banque), Parloa (tickets typiques de 200 K$ à 1 M$/an), boost.ai (leader Gartner MQ 2025, Nordea, DNB). Solides, mais : cycles de déploiement de 6 à 12 mois et tarification calibrée pour des banques à 10 000 employés. Pas pour un pilote agile.</p>
+  </div>
+  <div class="cell reveal">
+    <p class="cell-label">Famille 3 · orchestrateurs managés</p>
+    <h3>Vapi, Retell, Bland, Synthflow, ElevenLabs</h3>
+    <p>Time-to-value en semaines, coût à la minute. C'est notre famille. À l'intérieur : Vapi (dev-first, mais coût réel 0,23 à 0,33&nbsp;$/min mesuré vs 0,05 affiché), Retell (rapide, mais pas d'ISO 27001), Bland (orienté outbound US), Synthflow (no-code, logique avancée limitée).</p>
+  </div>
+</section>
+
+<section>
+  <div class="crumbs">NOTRE CHOIX · ET CE QU'IL FAUT SAVOIR DESSUS</div>
+  <details open>
+    <summary><span class="idx">T1</span>ElevenLabs Agents : la couche voix</summary>
+    <div class="details-body">
+      <p>En 2024, ElevenLabs était « un TTS ». En 2026, c'est une plateforme d'agents complète, et l'objection est périmée : Conversational AI 2.0 (turn-taking propriétaire, détection de langue en cours d'appel, 32 langues), RAG natif avec réécriture de requête sous 200&nbsp;ms, tests d'agents natifs (scénarios, tool calls, simulations multi-tours), guardrails, batch calling, A/B testing des configurations.</p>
+      <ul>
+        <li><strong>Conformité :</strong> SOC 2 Type II, ISO 27001, RGPD, PCI DSS L1 ; <strong>résidence des données EU</strong> (offre Enterprise, lancée 05.2025) ; mode zéro rétention.</li>
+        <li><strong>Pérennité :</strong> levée de 500 M$ à 11 Md$ de valorisation (02.2026). Le fournisseur ne disparaîtra pas pendant votre contrat.</li>
+        <li><strong>Latence :</strong> TTS Flash ~75 ms (latence modèle) ; bout-en-bout, on vise sous la seconde, le standard du marché étant &lt;800 ms et le gain sous ce seuil imperceptible d'après la recherche sur le tour de parole.</li>
+        <li><strong>FR-BE :</strong> aucun fournisseur au monde ne publie de benchmark français belge. Notre preuve n'est pas une citation, c'est notre déploiement Crelan qui le parle tous les jours. Septante-quatre, nonante et « Seraing » compris.</li>
+      </ul>
+      <p style="font-size:.85rem"><span class="stamp">À vérifier ensemble</span>&nbsp;&nbsp;Les features 2026 les plus récentes (Guardrails 2.0, Experiments) sont documentées par des revues tierces ; nous les re-validons sur le changelog officiel avant tout engagement contractuel.</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="idx">T2</span>n8n : la logique métier qui vous appartient</summary>
+    <div class="details-body">
+      <p>Tous nos workflows (RAG, actions, journalisation, boucle d'apprentissage, évaluation qualité) vivent dans n8n, auto-hébergeable en Europe, exportables, versionnés. C'est le choix anti-lock-in : la couche voix est remplaçable, la logique métier est à vous.</p>
+      <p>L'objection qu'un ingénieur fera (à raison) : un webhook ajoute de la latence aux tool calls, et un n8n mal hébergé est un point de défaillance. Nos réponses : hébergement en mode queue avec monitoring, budget strict &lt;300 ms sur les tool calls critiques, et les lectures simples servies par le RAG natif de la plateforme voix pendant que n8n gère l'écriture et le complexe.</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="idx">T3</span>Supabase / pgvector : la mémoire en SQL standard</summary>
+    <div class="details-body">
+      <p>Base de connaissances vectorielle, journaux d'appels, métriques : le tout en PostgreSQL, hébergeable en Europe, requêtable par vos équipes sans nous demander la permission. Pas de base propriétaire, pas de format exotique, pas de rançon à la sortie.</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="idx">T4</span>Cascade STT → LLM → TTS plutôt que speech-to-speech natif</summary>
+    <div class="details-body">
+      <p>Les modèles speech-to-speech (gpt-realtime, Gemini Flash Live) promettent latence et prosodie. On les suit de près, et on ne les recommande pas encore à un prêteur : moins de transparence, raisonnement plus faible, et surtout <strong>pas de transcript intermédiaire</strong>. Or en environnement régulé, le transcript est un prérequis d'audit. La cascade reste le choix documenté des déploiements financiers en 2026, précisément parce qu'elle est auditable.</p>
+      <p>Même logique côté LLM : petit modèle rapide pour le dialogue (premier token sous ~700 ms, sinon la pause s'entend), gros modèle asynchrone pour l'analyse post-appel. Les modes « reasoning » à 8 secondes de réflexion sont formidables, et inutilisables au téléphone.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <div class="crumbs">TABLEAU DE POSITIONNEMENT · SOURCES EN SECTION 06</div>
+  <div class="table-wrap" style="border-bottom:2px solid var(--rule)">
+    <table>
+      <thead><tr><th>Option</th><th>Time-to-value</th><th>Coût d'entrée</th><th>Conformité EU</th><th>Verdict pour un pilote Mozzeno</th></tr></thead>
+      <tbody>
+        <tr><td><b>Build interne (LiveKit/Pipecat)</b></td><td>Mois</td><td>Équipe voix dédiée + infra</td><td>Totale (self-host)</td><td>Pertinent plus tard, à fort volume ; pas pour démarrer</td></tr>
+        <tr><td><b>Enterprise CX (PolyAI/Parloa)</b></td><td>6 à 12 mois</td><td>200 K$ à 1 M$/an</td><td>Solide</td><td>Surdimensionné : le pilote coûterait plus que le problème</td></tr>
+        <tr><td><b>Notre stack (ElevenLabs + n8n + Supabase)</b></td><td>Semaines</td><td>À la minute + forfait projet</td><td>SOC 2, ISO 27001, résidence EU, souverain possible</td><td>Le milieu exact : vite en prod, logique portable, conformité au niveau</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid cols-2 invert">
+  <div class="cell reveal">
+    <p class="cell-label">Le critère qui compte vraiment en 2026</p>
+    <h3>La voix est devenue banale. La gouvernance, non.</h3>
+    <p>Une latence sous la seconde, tout le monde l'a. Ce qui sépare un jouet d'un système bancaire : guardrails multicouches, redaction des données sensibles, transfert humain avec contexte, journal d'audit complet, évaluations continues en production. C'est là que nous mettons l'effort, et c'est la <a href="securite.html" style="color:var(--banana)">section 05 →</a></p>
+  </div>
+  <div class="cell reveal">
+    <p class="cell-label">Anti-lock-in, par conception</p>
+    <h3>Chaque brique est remplaçable. Vraiment.</h3>
+    <p>KB en PostgreSQL, logique en n8n exportable, prompts documentés, couche voix interchangeable. Si un jour LiveKit self-host devient le bon choix à votre volume, la migration porte sur une couche, pas sur le système. On assume d'être jugés là-dessus.</p>
+  </div>
+</section>
+
+<footer class="colophon">
+  <span>© 2026 BANANA NAVY — DOSSIER PRÉPARÉ POUR MOZZENO</span>
+  <span>COMPARATIFS : SOFTCERY 04.2026, HAMMING, ASSEMBLYAI, FORBES 12.2025 · LIENS EN <a href="chiffres.html">SECTION 06</a></span>
+</footer>
+
+<nav class="console" aria-label="Pagination">
+  <a class="prev" href="projets.html"><span class="dir">←</span> 02 Projets</a>
+  <span class="where">03 / 08</span>
+  <a class="next" href="architecture.html">04 Architecture <span class="dir">→</span></a>
+</nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
