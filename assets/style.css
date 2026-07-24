@@ -1,8 +1,8 @@
 /* ============================================================
-   DOSSIER MOZZENO â€” Banana Navy
-   SystÃ¨me : Swiss Industrial Print Ã— dossier technique annotÃ©
-   Papier F2F0EA Â· Encre 10131F Â· Navy 14213D Â· Banane FFD23F
-   Rouge E61919 : rÃ©servÃ© aux dangers (page sÃ©curitÃ©, alertes)
+   DOSSIER MOZZENO Ã¢â‚¬â€ Banana Navy
+   SystÃƒÂ¨me : Swiss Industrial Print Ãƒâ€” dossier technique annotÃƒÂ©
+   Papier F2F0EA Ã‚Â· Encre 10131F Ã‚Â· Navy 14213D Ã‚Â· Banane FFD23F
+   Rouge E61919 : rÃƒÂ©servÃƒÂ© aux dangers (page sÃƒÂ©curitÃƒÂ©, alertes)
    ============================================================ */
 
 @font-face {
@@ -35,10 +35,16 @@
   --mono: 'IBM Plex Mono', 'Courier New', monospace;
   --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --pad: clamp(16px, 4vw, 48px);
+  /* Echelle typographique : min(vw, vh) => s'adapte aussi aux ecrans peu hauts */
+  --h1: clamp(1.9rem, min(4.8vw, 7.2vh), 4.25rem);
+  --h2: clamp(1.3rem, 2.6vw, 1.9rem);
+  --h3: clamp(1rem, 1.5vw, 1.2rem);
+  --measure: 62ch;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 64px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -63,7 +69,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--hazard); outline-offset: 2px;
 }
 
-/* ---------- Bandeau supÃ©rieur ---------- */
+/* ---------- Bandeau supÃƒÂ©rieur ---------- */
 .topbar {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
@@ -96,11 +102,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nav a .n { color: var(--hazard); margin-right: 6px; }
 .nav a[aria-current="page"] .n { color: var(--banana); }
 
-/* ---------- En-tÃªte de section ---------- */
+/* ---------- En-tÃƒÂªte de section ---------- */
 .section-head {
   position: relative; overflow: hidden;
   border-bottom: 2px solid var(--rule);
-  padding: clamp(32px, 7vw, 84px) var(--pad) clamp(24px, 5vw, 64px);
+  padding: clamp(28px, 5.5vh, 68px) var(--pad) clamp(22px, 4vh, 52px);
+  display: flex; flex-direction: column; justify-content: center;
 }
 .section-head .kicker {
   font-family: var(--mono); font-size: 12px; font-weight: 600;
@@ -110,34 +117,34 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .section-head .kicker::before { content: '///'; color: var(--hazard); }
 .section-head h1 {
   font-family: var(--display);
-  font-size: clamp(2.2rem, 8.5vw, 6.5rem);
-  line-height: .92; letter-spacing: -0.02em; text-transform: uppercase;
-  max-width: 14ch;
+  font-size: var(--h1);
+  line-height: .98; letter-spacing: -0.015em; text-transform: uppercase;
+  max-width: 20ch; text-wrap: balance;
 }
 .section-head .giant-n {
   position: absolute; right: -0.12em; bottom: -0.22em;
   font-family: var(--display);
-  font-size: clamp(7rem, 26vw, 22rem);
+  font-size: clamp(5rem, 16vw, 12rem);
   line-height: 1; color: transparent;
-  -webkit-text-stroke: 2px rgba(16,19,31,.16);
+  -webkit-text-stroke: 2px rgba(16,19,31,.11);
   pointer-events: none; user-select: none;
 }
 .section-head .lede {
-  margin-top: 18px; max-width: 62ch; font-size: clamp(1rem, 2.2vw, 1.2rem);
+  margin-top: 16px; max-width: var(--measure); font-size: clamp(.98rem, 1.6vw, 1.12rem);
 }
 
-/* surligneur jaune â€” la signature du dossier */
+/* surligneur jaune Ã¢â‚¬â€ la signature du dossier */
 .mark {
   background: linear-gradient(transparent 8%, var(--banana) 8%, var(--banana) 88%, transparent 88%);
   padding: 0 .15em;
 }
 
-/* ---------- Grille compartimentÃ©e ---------- */
+/* ---------- Grille compartimentÃƒÂ©e ---------- */
 .grid {
   display: grid; gap: 1px; background: var(--rule);
   border-bottom: 2px solid var(--rule);
 }
-.grid > * { background: var(--paper); padding: clamp(18px, 3.5vw, 36px) var(--pad); }
+.grid > * { background: var(--paper); padding: clamp(24px, 4vw, 44px) var(--pad); }
 @media (min-width: 760px) {
   .grid.cols-2 { grid-template-columns: 1fr 1fr; }
   .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -150,21 +157,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   letter-spacing: .12em; text-transform: uppercase; color: rgba(16,19,31,.55);
   margin-bottom: 10px;
 }
-.cell h3 { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0; margin-bottom: 8px; line-height: 1.2; }
-.cell p { font-size: .95rem; }
-.cell ul { padding-left: 18px; font-size: .95rem; }
+.cell h3 { font-family: var(--display); font-size: var(--h3); text-transform: uppercase; letter-spacing: 0; margin-bottom: 8px; line-height: 1.2; }
+.cell p { font-size: .95rem; max-width: var(--measure); }
+.cell ul { padding-left: 18px; font-size: .95rem; max-width: var(--measure); }
 .cell li { margin-bottom: 6px; }
 
-/* ---------- Bloc inversÃ© navy ---------- */
+/* ---------- Bloc inversÃƒÂ© navy ---------- */
 .invert { background: var(--navy); color: var(--paper); }
-/* FIX : .grid > * repeignait la cellule en --paper, d'oÃ¹ texte clair sur fond clair */
+/* FIX : .grid > * repeignait la cellule en --paper, d'oÃƒÂ¹ texte clair sur fond clair */
 .grid.invert > * { background: var(--navy); }
-/* lignes de sÃ©paration de la grille, visibles sur navy */
+/* lignes de sÃƒÂ©paration de la grille, visibles sur navy */
 .grid.invert { background: rgba(242,240,234,.22); border-bottom-color: rgba(242,240,234,.35); }
 .invert .cell-label { color: rgba(242,240,234,.6); }
 .invert .mark { color: var(--ink); }
 
-/* tableaux et liens dans un bloc inversÃ© */
+/* tableaux et liens dans un bloc inversÃƒÂ© */
 .invert th { color: var(--banana); border-bottom-color: rgba(242,240,234,.45); }
 .invert td { border-bottom-color: rgba(242,240,234,.18); }
 .invert tr:hover td { background: rgba(255,210,63,.12); }
@@ -205,13 +212,13 @@ td .src { font-family: var(--mono); font-size: 10px; color: rgba(16,19,31,.55); 
 .badge.eu { background: var(--paper-2); }
 .badge.world { background: var(--ink); color: var(--paper); }
 
-/* ---------- AccordÃ©ons ---------- */
+/* ---------- AccordÃƒÂ©ons ---------- */
 details { border-bottom: 1px solid var(--rule); }
 details summary {
   cursor: pointer; list-style: none;
   display: flex; align-items: baseline; gap: 14px;
   padding: 18px var(--pad);
-  font-family: var(--display); font-size: clamp(1rem, 2.6vw, 1.35rem);
+  font-family: var(--display); font-size: var(--h2);
   text-transform: uppercase; line-height: 1.2;
   transition: background .12s;
 }
@@ -222,7 +229,7 @@ details summary::after {
   content: '+'; margin-left: auto; font-family: var(--mono); font-weight: 600;
   font-size: 1.2em; transition: transform .15s;
 }
-details[open] summary::after { content: 'âˆ’'; }
+details[open] summary::after { content: 'Ã¢Ë†â€™'; }
 details[open] summary { background: var(--ink); color: var(--paper); }
 details[open] summary .idx { color: var(--banana); }
 .details-body { padding: 20px var(--pad) 28px; max-width: 900px; }
@@ -269,7 +276,7 @@ details[open] summary .idx { color: var(--banana); }
 }
 .colophon a { color: inherit; }
 
-/* ---------- Alertes / hazard (page sÃ©curitÃ©) ---------- */
+/* ---------- Alertes / hazard (page sÃƒÂ©curitÃƒÂ©) ---------- */
 .hazard-stripe {
   background: repeating-linear-gradient(-45deg, var(--hazard), var(--hazard) 14px, var(--ink) 14px, var(--ink) 28px);
   height: 14px;
@@ -282,7 +289,7 @@ details[open] summary .idx { color: var(--banana); }
   font-weight: 600; letter-spacing: .12em; color: var(--ok); margin-bottom: 5px;
 }
 
-/* ---------- Architecture : schÃ©ma interactif ---------- */
+/* ---------- Architecture : schÃƒÂ©ma interactif ---------- */
 .arch { display: grid; gap: 1px; background: var(--rule); border-bottom: 2px solid var(--rule); }
 @media (min-width: 760px) { .arch { grid-template-columns: repeat(3, 1fr); } }
 .arch button {
