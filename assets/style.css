@@ -7,8 +7,8 @@
 
 @font-face {
   font-family: 'Archivo Black';
-  src: url('fonts/ArchivoBlack-400.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
+  src: url('fonts/ArchivoBlack-350.woff2') format('woff2');
+  font-weight: 350; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
