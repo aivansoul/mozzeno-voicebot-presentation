@@ -1,8 +1,8 @@
 /* ============================================================
-   DOSSIER MOZZENO — Banana Navy
-   Système : Swiss Industrial Print × dossier technique annoté
-   Papier F2F0EA · Encre 10131F · Navy 14213D · Banane FFD23F
-   Rouge E61919 : réservé aux dangers (page sécurité, alertes)
+   DOSSIER MOZZENO â€” Banana Navy
+   SystÃ¨me : Swiss Industrial Print Ã— dossier technique annotÃ©
+   Papier F2F0EA Â· Encre 10131F Â· Navy 14213D Â· Banane FFD23F
+   Rouge E61919 : rÃ©servÃ© aux dangers (page sÃ©curitÃ©, alertes)
    ============================================================ */
 
 @font-face {
@@ -63,7 +63,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--hazard); outline-offset: 2px;
 }
 
-/* ---------- Bandeau supérieur ---------- */
+/* ---------- Bandeau supÃ©rieur ---------- */
 .topbar {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
@@ -96,7 +96,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nav a .n { color: var(--hazard); margin-right: 6px; }
 .nav a[aria-current="page"] .n { color: var(--banana); }
 
-/* ---------- En-tête de section ---------- */
+/* ---------- En-tÃªte de section ---------- */
 .section-head {
   position: relative; overflow: hidden;
   border-bottom: 2px solid var(--rule);
@@ -126,13 +126,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin-top: 18px; max-width: 62ch; font-size: clamp(1rem, 2.2vw, 1.2rem);
 }
 
-/* surligneur jaune — la signature du dossier */
+/* surligneur jaune â€” la signature du dossier */
 .mark {
   background: linear-gradient(transparent 8%, var(--banana) 8%, var(--banana) 88%, transparent 88%);
   padding: 0 .15em;
 }
 
-/* ---------- Grille compartimentée ---------- */
+/* ---------- Grille compartimentÃ©e ---------- */
 .grid {
   display: grid; gap: 1px; background: var(--rule);
   border-bottom: 2px solid var(--rule);
@@ -155,10 +155,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .cell ul { padding-left: 18px; font-size: .95rem; }
 .cell li { margin-bottom: 6px; }
 
-/* ---------- Bloc inversé navy ---------- */
+/* ---------- Bloc inversÃ© navy ---------- */
 .invert { background: var(--navy); color: var(--paper); }
+/* FIX : .grid > * repeignait la cellule en --paper, d'oÃ¹ texte clair sur fond clair */
+.grid.invert > * { background: var(--navy); }
+/* lignes de sÃ©paration de la grille, visibles sur navy */
+.grid.invert { background: rgba(242,240,234,.22); border-bottom-color: rgba(242,240,234,.35); }
 .invert .cell-label { color: rgba(242,240,234,.6); }
 .invert .mark { color: var(--ink); }
+
+/* tableaux et liens dans un bloc inversÃ© */
+.invert th { color: var(--banana); border-bottom-color: rgba(242,240,234,.45); }
+.invert td { border-bottom-color: rgba(242,240,234,.18); }
+.invert tr:hover td { background: rgba(255,210,63,.12); }
+.invert a { color: var(--banana); }
+.invert td .src { color: rgba(242,240,234,.55); }
 
 /* ---------- Stat tiles ---------- */
 .stat { display: flex; flex-direction: column; gap: 4px; }
@@ -194,7 +205,7 @@ td .src { font-family: var(--mono); font-size: 10px; color: rgba(16,19,31,.55); 
 .badge.eu { background: var(--paper-2); }
 .badge.world { background: var(--ink); color: var(--paper); }
 
-/* ---------- Accordéons ---------- */
+/* ---------- AccordÃ©ons ---------- */
 details { border-bottom: 1px solid var(--rule); }
 details summary {
   cursor: pointer; list-style: none;
@@ -211,7 +222,7 @@ details summary::after {
   content: '+'; margin-left: auto; font-family: var(--mono); font-weight: 600;
   font-size: 1.2em; transition: transform .15s;
 }
-details[open] summary::after { content: '−'; }
+details[open] summary::after { content: 'âˆ’'; }
 details[open] summary { background: var(--ink); color: var(--paper); }
 details[open] summary .idx { color: var(--banana); }
 .details-body { padding: 20px var(--pad) 28px; max-width: 900px; }
@@ -258,7 +269,7 @@ details[open] summary .idx { color: var(--banana); }
 }
 .colophon a { color: inherit; }
 
-/* ---------- Alertes / hazard (page sécurité) ---------- */
+/* ---------- Alertes / hazard (page sÃ©curitÃ©) ---------- */
 .hazard-stripe {
   background: repeating-linear-gradient(-45deg, var(--hazard), var(--hazard) 14px, var(--ink) 14px, var(--ink) 28px);
   height: 14px;
@@ -271,7 +282,7 @@ details[open] summary .idx { color: var(--banana); }
   font-weight: 600; letter-spacing: .12em; color: var(--ok); margin-bottom: 5px;
 }
 
-/* ---------- Architecture : schéma interactif ---------- */
+/* ---------- Architecture : schÃ©ma interactif ---------- */
 .arch { display: grid; gap: 1px; background: var(--rule); border-bottom: 2px solid var(--rule); }
 @media (min-width: 760px) { .arch { grid-template-columns: repeat(3, 1fr); } }
 .arch button {
